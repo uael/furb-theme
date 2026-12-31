@@ -1,10 +1,30 @@
-# Themes, a kit of [furb](https://github.com/uael/furb2)
+# Theme
 
-`/theme` shows the themes, and the page takes the colors of the row where you stand. enter keeps them for each of your windows, and esc brings back those of before.
+Changes the colors of the window. Choose a theme with /theme, or make one of your own.
 
-To begin, type `/install uael/furb-theme`.
+<img src="window.webp" width="760" alt="The list of themes that /theme opens. The window has the colors of the selected one.">
 
-Your own colors lie over each theme, and a theme of your own stands beside the others, in `furb.toml`. A color is `"#dark/#light"`, or one for both:
+It's a kit for [furb](https://github.com/uael/furb). In a session, type:
+
+```
+/install theme
+```
+
+## Choose one
+
+Type `/theme`. The whole window takes on the colors of the selected theme, so you see it on your own work.
+
+| Key in the list | What it does |
+| --- | --- |
+| `↑` `↓` | tries the next theme |
+| `enter` | keeps it, in every window |
+| `esc` | goes back to the one you had |
+
+Each theme has a dark and a light version and follows your terminal. `two-hues` doesn't rely on telling red from green.
+
+## Make your own
+
+Write it into `~/.furb/home/furb.toml`, or ask your agent to. `own` changes single colors in whatever theme is on, and `themes` adds whole ones to the list:
 
 ```toml
 [kits.theme]
@@ -12,6 +32,10 @@ own = { accent = "#ff8800" }
 themes = { dawn = { accent = "#11aa88/#007755", link = "#66aaff/#0055cc" } }
 ```
 
-Another kit brings a theme by a setting `theme` of the type `table` in its `kit.toml`, whose `default` holds the colors.
+A value is `"#dark/#light"`, or one color for both. What you leave out is filled in, and a color that would be hard to read is shifted until it isn't.
 
-`check.py` holds what a person sees of it, each with a planted fault. In the folder of furb: `PYTHONPATH=check uv run -q --no-project -p 3.14 --with pyte python -B ~/.furb/home/kits/theme/check.py`
+A kit can bring a theme too: a setting named `theme` of the type `table` in its `kit.toml`. Its `title` is the name in the list, its `default` holds the colors.
+
+## Limits
+
+- It's for furb in a terminal. Everywhere else, furb uses the colors of your system.
