@@ -1,7 +1,7 @@
 """theme: the colors of the window. The lit one of the list colors the page at once, enter keeps it for each window, and esc brings back the one of before."""
 NAMES = "ink", "accent", "good", "bad", "warn", "keyword", "string", "number", "call", "rose", "link", "you"  # you: the edge of his words, which has the accent where nobody gives another
 THEMES = {  # what each is like, and its colors by NAMES on dark and on light paper. That of furb itself gives none
-  "furb": ("violet and mint", "", ""),
+  "furb": ("violet and lilac", "", ""),
   "catppuccin": ("soft pastels", "cdd6f4 cba6f7 a6e3a1 f38ba8 f9e2af cba6f7 a6e3a1 fab387 89b4fa f5c2e7 89dceb", "4c4f69 8839ef 40a02b d20f39 df8e1d 8839ef 40a02b fe640b 1e66f5 ea76cb 04a5e5"),
   "gruvbox": ("earth and ember", "ebdbb2 fe8019 b8bb26 fb4934 fabd2f fb4934 b8bb26 d3869b 8ec07c d3869b 83a598", "3c3836 af3a03 79740e 9d0006 b57614 9d0006 79740e 8f3f71 427b58 8f3f71 076678"),
   "nord": ("cold and quiet", "e5e9f0 88c0d0 a3be8c bf616a ebcb8b 81a1c1 a3be8c b48ead 8fbcbb d08770 88c0d0", "2e3440 3b7c93 5f7f43 bf616a a5781c 5e81ac 5f7f43 8f6489 3f8080 b0603f 3b7c93"),
@@ -73,7 +73,7 @@ class Themes(View):
     first = min(max(0, at - most // 2), len(names) - most)
     def one_(name):
       its = colors(name, trying.plain, trying.dark)
-      return text((name.ljust(wide), "bold" if name == lit() else ""), (every[name][0], "dim"), *[("   now", "accent")] * (name == kept()), lead="  ", right=["  ", *[("██", its[ink]) for ink in ("accent", "good", "warn", "bad", "keyword")], "  "], cut=True, fill="mark" if name == lit() else "", on=f"theme {name}")
+      return text((name.ljust(wide), "bold" if name == lit() else ""), (every[name][0], "dim"), lead="  ", right=[*[("  now", "accent")] * (name == kept()), "  ", *[("██", its[ink]) for ink in ("accent", "good", "warn", "bad", "keyword")], "  "], cut=True, fill="mark" if name == lit() else "", on=f"theme {name}")
     sample = text(*python('for name in names: print(f"{name}", 42)'), ("  +12", "good"), (" −3", "bad"), ("  waits", "warn"), lead="  ", cut=True)
     return column(plate(column(text(("Colors", "bold"), right=[(f"{at + 1} of {len(names)}", "faint")]), "", *map(one_, names[first:first + most]), "", sample), "quiet", edge="bar", style="accent"), "")
   def keys(self):
